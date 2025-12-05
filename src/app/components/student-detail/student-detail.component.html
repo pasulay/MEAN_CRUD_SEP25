@@ -1,0 +1,27 @@
+<div class="container-fluid mt-3" *ngIf="student">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">
+        {{ student.firstName }} {{ student.lastName }}
+      </h3>
+    </div>
+
+    <div class="card-body">
+      <p><strong>Email:</strong> {{ student.email }}</p>
+      <p><strong>Course:</strong> {{ student.course || '—' }}</p>
+      <p><strong>Age:</strong> {{ student.age || '—' }}</p>
+      <p><strong>Registered:</strong> {{ student.dateRegistered | date }}</p>
+    </div>
+
+    <div class="card-footer">
+      <a class="btn btn-primary" [routerLink]="['/edit', student._id]">
+        <i class="fas fa-edit"></i> Edit
+      </a>
+      <a class="btn btn-secondary ms-2" [routerLink]="['/']">
+        <i class="fas fa-arrow-left"></i> Back
+      </a>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="p-4">Loading...</div>

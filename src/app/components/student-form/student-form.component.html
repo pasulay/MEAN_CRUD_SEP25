@@ -1,0 +1,56 @@
+<div class="container-fluid mt-3">
+<div class="card card-primary">
+<div class="card-header">
+<h3 class="card-title">{{ isEdit ? 'Edit Student' : 'Create Student' }}</h3>
+</div>
+<form [formGroup]="form" (ngSubmit)="submit()">
+<div class="card-body">
+<div class="row">
+<div class="col-md-6">
+<div class="form-group">
+<label>First Name</label>
+<input class="form-control" formControlName="firstName" />
+<div *ngIf="form.get('firstName')?.touched && form.get('firstName')?.invalid" class="text-danger small">Required</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="form-group">
+<label>Last Name</label>
+<input class="form-control" formControlName="lastName" />
+<div *ngIf="form.get('lastName')?.touched && form.get('lastName')?.invalid" class="text-danger small">Required</div>
+</div>
+</div>
+</div>
+
+
+<div class="form-group mt-2">
+<label>Email</label>
+<input class="form-control" formControlName="email" />
+<div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="text-danger small">Valid email required</div>
+</div>
+
+
+<div class="row mt-2">
+<div class="col-md-6">
+<div class="form-group">
+<label>Course</label>
+<input class="form-control" formControlName="course" />
+</div>
+</div>
+<div class="col-md-6">
+<div class="form-group">
+<label>Age</label>
+<input type="number" class="form-control" formControlName="age" />
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="card-footer">
+<button [disabled]="loading" class="btn btn-primary" type="submit">Save</button>
+<a class="btn btn-secondary ms-2" [routerLink]="['/']">Cancel</a>
+</div>
+</form>
+</div>
+</div>
